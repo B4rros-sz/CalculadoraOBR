@@ -1,0 +1,188 @@
+:root {
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-color: #2c3e50;
+    --primary-color: #205c93; /* Azul escuro tech */
+    --accent-color: #e67e22; /* Laranja da OBR */
+    --border-radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding: 30px 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    color: var(--primary-color);
+    font-size: 2.4em;
+    font-weight: 700;
+}
+
+header p {
+    color: #7f8c8d;
+    font-size: 1.1em;
+    margin-top: 5px;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 25px;
+    align-items: start;
+}
+
+#calc-form {
+    display: grid;
+    gap: 20px;
+}
+
+.card, .result-card {
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.card h2, .result-card h2 {
+    font-size: 1.25em;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    border-bottom: 2px solid #f1f2f6;
+    padding-bottom: 12px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.form-group input[type="number"] {
+    padding: 12px;
+    border: 1px solid #dcdde1;
+    border-radius: 8px;
+    font-size: 1em;
+    background-color: #fafbfc;
+    transition: all 0.2s ease;
+}
+
+.form-group input[type="number"]:focus {
+    border-color: var(--primary-color);
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(32, 92, 147, 0.1);
+}
+
+.form-group small {
+    color: #95a5a6;
+    margin-top: 6px;
+    font-size: 0.85em;
+}
+
+.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    background: #f8f9fa;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #e1e5e8;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Result Card Styles */
+.result-card {
+    position: sticky;
+    top: 25px;
+    background: linear-gradient(145deg, var(--primary-color), #143e65);
+    color: white;
+    border: none;
+}
+
+.result-card h2 {
+    color: white;
+    border-bottom-color: rgba(255,255,255,0.15);
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    color: rgba(255,255,255,0.9);
+}
+
+.result-item span:last-child {
+    font-weight: bold;
+    font-size: 1.2em;
+    color: #fff;
+}
+
+.result-item.final {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.result-item.final span:first-child {
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+.result-item.final span:last-child {
+    font-size: 2.2em;
+    color: var(--accent-color);
+}
+
+@media (max-width: 768px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+    .result-card {
+        position: relative;
+        top: 0;
+        order: -1; /* Mantém o resultado visível no topo da tela em celulares */
+    }
+}

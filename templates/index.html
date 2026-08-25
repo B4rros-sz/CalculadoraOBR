@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora OBR 2026 - Resgate Nível 2</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Calculadora OBR 2026</h1>
+            <p>Modalidade Prática: Resgate Nível 2</p>
+        </header>
+
+        <main>
+            <form id="calc-form">
+                <!-- Seção 1: Ladrilhos Checkpoint -->
+                <section class="card">
+                    <h2>1. Ladrilhos e Checkpoints</h2>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="ladrilho_inicio" name="ladrilho_inicio">
+                        <label for="ladrilho_inicio">Superou o ladrilho de início (5 pts)</label>
+                    </div>
+                    <div class="form-group">
+                        <label for="ladrilhos_1a">Ladrilhos superados na 1ª tentativa (5 pts)</label>
+                        <input type="number" id="ladrilhos_1a" name="ladrilhos_1a" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="ladrilhos_2a">Ladrilhos superados na 2ª tentativa (3 pts)</label>
+                        <input type="number" id="ladrilhos_2a" name="ladrilhos_2a" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="ladrilhos_3a">Ladrilhos superados na 3ª tentativa (1 pt)</label>
+                        <input type="number" id="ladrilhos_3a" name="ladrilhos_3a" min="0" value="0">
+                    </div>
+                </section>
+
+                <!-- Seção 2: Perigos do Trajeto -->
+                <section class="card">
+                    <h2>2. Perigos do Trajeto</h2>
+                    <div class="form-group">
+                        <label for="obstaculos">Obstáculos superados (20 pts)</label>
+                        <input type="number" id="obstaculos" name="obstaculos" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="gangorras">Gangorras superadas (20 pts)</label>
+                        <input type="number" id="gangorras" name="gangorras" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="intersecoes">Interseções / Becos sem saída (10 pts)</label>
+                        <input type="number" id="intersecoes" name="intersecoes" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="gaps">Ladrilhos contendo Gap(s) (10 pts)</label>
+                        <input type="number" id="gaps" name="gaps" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="rampas">Rampas completas (10 pts)</label>
+                        <input type="number" id="rampas" name="rampas" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="lombadas">Ladrilhos contendo Lombada(s) (10 pts)</label>
+                        <input type="number" id="lombadas" name="lombadas" min="0" value="0">
+                    </div>
+                </section>
+
+                <!-- Seção 3: Chegada e Falhas -->
+                <section class="card">
+                    <h2>3. Chegada e Progresso</h2>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="chegada_alcancada" name="chegada_alcancada">
+                        <label for="chegada_alcancada">Alcançou o Ladrilho de Chegada parando 5s</label>
+                    </div>
+                    <div class="form-group">
+                        <label for="falhas_progresso">Quantidade de Falhas de Progresso na rodada</label>
+                        <input type="number" id="falhas_progresso" name="falhas_progresso" min="0" value="0">
+                        <small>Reduz 5 pts da pontuação de chegada por cada falha.</small>
+                    </div>
+                </section>
+
+                <!-- Seção 4: Sala de Resgate -->
+                <section class="card">
+                    <h2>4. Sala de Resgate (Multiplicadores)</h2>
+                    <div class="form-group">
+                        <label for="vivas_verde">Vítima Viva na área Verde (x1.3) [Max: 2]</label>
+                        <input type="number" id="vivas_verde" name="vivas_verde" min="0" max="2" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="morta_vermelha">Vítima Morta na área Vermelha (x1.3) [Max: 1]</label>
+                        <input type="number" id="morta_vermelha" name="morta_vermelha" min="0" max="1" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="invertidas">Vítimas entregues em áreas invertidas (x1.1) [Max: 3]</label>
+                        <input type="number" id="invertidas" name="invertidas" min="0" max="3" value="0">
+                    </div>
+                </section>
+
+                <!-- Seção 5: Desafio Surpresa -->
+                <section class="card">
+                    <h2>5. Desafio Surpresa (Apenas Estadual)</h2>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="desafio_surpresa" name="desafio_surpresa">
+                        <label for="desafio_surpresa">Realizou o Desafio Surpresa (x1.5)</label>
+                    </div>
+                </section>
+            </form>
+
+            <aside class="result-card">
+                <h2>Resultado Final</h2>
+                <div class="result-item">
+                    <span>Pontuação Base:</span>
+                    <span id="res-base">0</span>
+                </div>
+                <div class="result-item">
+                    <span>Multiplicadores:</span>
+                    <span id="res-mult">1.0x</span>
+                </div>
+                <div class="result-item final">
+                    <span>Pontuação Final:</span>
+                    <span id="res-final">0</span>
+                </div>
+            </aside>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
